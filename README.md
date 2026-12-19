@@ -1,3 +1,38 @@
+# Модуль расчёта стоимости посещения
+
+## Автор и вариант
+- Автор: <Безбородова Елизавета Валерьевна>
+- Вариант:  6 Модуль расчёта стоимости посещения
+- Базовый проект: https://github.com/spring-projects/spring-petclinic
+
+## Что добавлено
+- Справочник услуг (название, цена).
+- Выбор услуги и количества в карточке посещения.
+- Расчёт стоимости строки и общей суммы.
+- Фиксация цены на момент добавления (`price_at_booking`).
+- Валидация отрицательной цены и неположительного количества.
+
+## Требования к окружению
+- JDK 17+
+- MySQL 8.0+
+- Maven Wrapper (`./mvnw` / `mvnw.cmd`)
+
+## Настройка и запуск
+1. Создайте БД `petclinic` и выполните `test-data/init.sql`.
+2. Проверьте `application-mysql.properties`.
+3. Запуск:
+    - Linux/macOS: `./mvnw spring-boot:run`
+    - Windows: `.\mvnw.cmd spring-boot:run`
+4. Откройте http://localhost:8080
+
+## Пример использования
+1. «Найти владельцев» → выберите владельца → питомца.
+2. «Добавить посещение» → выберите услугу и количество → сохраните.
+3. В карточке владельца отобразятся строки услуг, расчёт и «Итого».
+
+## Известные ограничения
+- Требуется запущенный MySQL 8.
+- Услуги добавляются к существующему или создаваемому визиту.
 # Spring PetClinic Sample Application [![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/maven-build.yml)[![Build Status](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/spring-projects/spring-petclinic/actions/workflows/gradle-build.yml)
 
 [![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-projects/spring-petclinic) [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=7517918)

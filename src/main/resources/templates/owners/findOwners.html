@@ -29,7 +29,35 @@
     <a class="btn btn-primary" th:href="@{/owners/new}" th:text="#{addOwner}">Add Owner</a>
 
   </form>
+  <h2>Все владельцы</h2>
 
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>Имя</th>
+      <th>Адрес</th>
+      <th>Город</th>
+      <th>Телефон</th>
+      <th>Домашние животные</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="o : ${selections}">
+      <td>
+        <a th:href="@{/owners/{id}(id=${o.id})}"
+           th:text="${o.firstName + ' ' + o.lastName}"></a>
+      </td>
+      <td th:text="${o.address}"></td>
+      <td th:text="${o.city}"></td>
+      <td th:text="${o.telephone}"></td>
+      <td>
+            <span th:each="pet, iter : ${o.pets}">
+                <span th:text="${pet.name}"></span><span th:if="${!iter.last}">, </span>
+            </span>
+      </td>
+    </tr>
+    </tbody>
+  </table>
 </body>
 
 </html>

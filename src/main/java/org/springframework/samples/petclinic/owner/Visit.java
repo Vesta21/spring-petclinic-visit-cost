@@ -17,12 +17,10 @@ package org.springframework.samples.petclinic.owner;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.*;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.samples.petclinic.model.BaseEntity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -43,6 +41,17 @@ public class Visit extends BaseEntity {
 	@NotBlank
 	@Size(max = 255)
 	private String description;
+
+	@OneToMany(cascade = CascadeType.ALL, mappedBy = "visit", fetch = FetchType.EAGER)
+	private java.util.Set<VisitServiceItem> serviceItems = new java.util.LinkedHashSet<>();
+
+	public java.util.Set<VisitServiceItem> getServiceItems() {
+		return serviceItems;
+	}
+
+	public void setServiceItems(java.util.Set<VisitServiceItem> serviceItems) {
+		this.serviceItems = serviceItems;
+	}
 
 	/**
 	 * Creates a new instance of Visit for tomorrow

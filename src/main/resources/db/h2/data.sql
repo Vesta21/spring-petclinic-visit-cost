@@ -51,3 +51,6 @@ INSERT INTO visits VALUES (default, 7, '2013-01-01', 'rabies shot');
 INSERT INTO visits VALUES (default, 8, '2013-01-02', 'rabies shot');
 INSERT INTO visits VALUES (default, 8, '2013-01-03', 'neutered');
 INSERT INTO visits VALUES (default, 7, '2013-01-04', 'spayed');
+INSERT INTO service_catalog (name, price) VALUES ('Осмотр', 500.00);
+INSERT INTO service_catalog (name, price) VALUES ('Вакцинация', 1200.00);
+INSERT INTO service_catalog (name, price) VALUES ('УЗИ', 1500.00);
